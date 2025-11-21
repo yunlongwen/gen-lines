@@ -1,0 +1,22 @@
+stages:
+  - test
+
+genlines:
+  image: node:20
+  stage: test
+  rules:
+    - if: $CI_MERGE_REQUEST_IID
+  before_script:
+    - apt-get update && apt-get install -y git curl && rm -rf /var/lib/apt/lists/*
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - git fetch origin 'refs/notes/*:refs/notes/*' || true
+  script:
+    - node --version
+    - node tools/genlines-ci.mjs
+  artifacts:
+    when: always
+    reports:
+      metrics: gl-metrics.json
+    paths:
+      - gl-metrics.json
+

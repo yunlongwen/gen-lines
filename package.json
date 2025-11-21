@@ -1,0 +1,94 @@
+{
+  "name": "genlines",
+  "displayName": "GenLines",
+  "description": "统计AI生成代码比例（按行/提交/PR/MR），本地隐私优先，支持GitHub/GitLab工作流。",
+  "version": "0.0.1",
+  "publisher": "localdev",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:genlines.showSummary",
+    "onCommand:genlines.exportToday",
+    "onCommand:genlines.generateCommitReport",
+    "onCommand:genlines.pushNotes",
+    "onCommand:genlines.exportLineIndex"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "genlines.showSummary",
+        "title": "GenLines: 显示当前会话统计"
+      },
+      {
+        "command": "genlines.exportToday",
+        "title": "GenLines: 导出今日统计"
+      },
+      {
+        "command": "genlines.generateCommitReport",
+        "title": "GenLines: 生成当前提交报告"
+      },
+      {
+        "command": "genlines.pushNotes",
+        "title": "GenLines: 推送提交报告到 git notes"
+      },
+      {
+        "command": "genlines.exportLineIndex",
+        "title": "GenLines: 导出行级索引（当前提交）"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "GenLines",
+      "properties": {
+        "genlines.privacyLevel": {
+          "type": "string",
+          "enum": ["strict", "standard"],
+          "default": "strict",
+          "description": "strict=仅存哈希与统计；standard=报告可包含少量上下文摘要"
+        },
+        "genlines.aiVendors": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["copilot", "codewhisperer", "codeium", "tabnine"],
+          "description": "用于命令识别的AI供应商（影响命令白名单）"
+        },
+        "genlines.acceptWindowMs": {
+          "type": "number",
+          "default": 400,
+          "description": "命令触发到文本插入的归因时间窗（毫秒）"
+        },
+        "genlines.storePath": {
+          "type": "string",
+          "default": ".genlines/db",
+          "description": "本地持久化目录"
+        },
+        "genlines.reportPath": {
+          "type": "string",
+          "default": ".genlines/reports",
+          "description": "提交/会话报告输出目录"
+        },
+        "genlines.aiEditThreshold": {
+          "type": "number",
+          "default": 0.5,
+          "description": "判定AI行被充分手动修改的阈值（0~1）"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build": "npm run compile",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.3"
+  }
+}
+

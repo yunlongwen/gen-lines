@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "compile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$tsc"],
+      "label": "npm: compile"
+    },
+    {
+      "type": "npm",
+      "script": "watch",
+      "isBackground": true,
+      "problemMatcher": [
+        {
+          "owner": "typescript",
+          "applyTo": "closedDocuments",
+          "fileLocation": ["relative", "${workspaceFolder}"],
+          "pattern": "$tsc",
+          "background": { "activeOnStart": true, "beginsPattern": "Starting compilation in watch mode...", "endsPattern": "Found 0 errors. Watching for file changes." }
+        }
+      ],
+      "label": "npm: watch"
+    }
+  ]
+}
+
